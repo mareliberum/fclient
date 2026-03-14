@@ -15,28 +15,10 @@ class MainFragment : Fragment(R.layout.fragment_main) {
         val btn = view.findViewById<Button>(R.id.sample_button)
 
         btn.setOnClickListener {
-            val text = getDecryptedText()
-            Toast.makeText(requireContext(), text, Toast.LENGTH_SHORT).show()
-            openPinPadFragment()
-        }
-
-        parentFragmentManager.setFragmentResultListener(
-            "pin_result",
-            viewLifecycleOwner
-        ) { _, bundle ->
-            val pin = bundle.getString("pin") ?: return@setFragmentResultListener
-            Toast.makeText(requireContext(), "PIN: $pin", Toast.LENGTH_SHORT).show()
+            val trd = stringToHex("9F0206000000000100") ?: return@setOnClickListener
+            (requireActivity() as MainActivity).transaction(trd)
         }
     }
-
-    private fun openPinPadFragment(){
-        parentFragmentManager
-            .beginTransaction()
-            .replace(R.id.container, PinpadFragment())
-            .addToBackStack(null)
-            .commit()
-    }
-
 
     private fun getDecryptedText(): String {
         val key = stringToHex("0123456789ABCDEF0123456789ABCDE0") ?: return ""

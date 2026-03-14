@@ -6,6 +6,7 @@ import android.widget.Button
 import android.widget.TextView
 import androidx.core.os.bundleOf
 import androidx.fragment.app.Fragment
+import java.text.DecimalFormat
 
 class PinpadFragment : Fragment(R.layout.fragment_pinpad) {
 
@@ -16,6 +17,7 @@ class PinpadFragment : Fragment(R.layout.fragment_pinpad) {
         super.onViewCreated(view, savedInstanceState)
 
         textViewPin = view.findViewById(R.id.txtPin)
+        initAmountAndAttempts(view)
         initKeys(view)
         shuffleKeys(view)
 
@@ -106,6 +108,23 @@ class PinpadFragment : Fragment(R.layout.fragment_pinpad) {
         )
         keys.forEach {
             view.findViewById<Button>(it).setOnClickListener(keyClickListener)
+        }
+    }
+
+    private fun initAmountAndAttempts(view: View) {
+        val ta = view.findViewById<TextView>(R.id.txtAmount)
+        val amt = arguments?.getString("amount") ?: "0"
+        val f = amt.toLongOrNull() ?: 0L
+        val df = DecimalFormat("#,###,###,##0.00")
+        val s = df.format(f)
+        ta.text = "Сумма: $s"
+
+        val tp = view.findViewById<TextView>(R.id.txtPtc)
+        val pts = arguments?.getInt("ptc") ?: 0
+        tp.text = when (pts) {
+            2 -> "Осталось две попытки"
+            1 -> "Осталась одна попытка"
+            else -> ""
         }
     }
 
