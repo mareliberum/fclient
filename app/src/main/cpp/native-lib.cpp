@@ -29,7 +29,7 @@ Java_com_iu3_rpo_MainActivity_stringFromJNI(
 }
 
 extern "C" JNIEXPORT jint JNICALL
-Java_com_iu3_rpo_MainActivity_initRng(JNIEnv *env, jobject clazz) {
+Java_com_iu3_rpo_MainActivity_initRng(JNIEnv *env, jclass clazz) {
     mbedtls_entropy_init(&entropy);
     mbedtls_ctr_drbg_init(&ctr_drbg);
 
@@ -39,7 +39,7 @@ Java_com_iu3_rpo_MainActivity_initRng(JNIEnv *env, jobject clazz) {
 }
 
 extern "C" JNIEXPORT jbyteArray JNICALL
-Java_com_iu3_rpo_MainActivity_randomBytes(JNIEnv *env, jobject, jint no) {
+Java_com_iu3_rpo_MainActivity_randomBytes(JNIEnv *env, jclass , jint no) {
     uint8_t *buf = new uint8_t[no];
     mbedtls_ctr_drbg_random(&ctr_drbg, buf, no);
     jbyteArray rnd = env->NewByteArray(no);
@@ -50,7 +50,7 @@ Java_com_iu3_rpo_MainActivity_randomBytes(JNIEnv *env, jobject, jint no) {
 
 
 extern "C" JNIEXPORT jbyteArray JNICALL
-Java_com_iu3_rpo_MainActivity_encrypt(JNIEnv *env, jobject , jbyteArray key, jbyteArray data) {
+Java_com_iu3_rpo_MainActivity_encrypt(JNIEnv *env, jclass , jbyteArray key, jbyteArray data) {
     jsize keyLength = env->GetArrayLength(key);
     jsize dataLength = env->GetArrayLength(data);
     if ((keyLength != 16) || (dataLength <= 0)) {
@@ -93,7 +93,7 @@ Java_com_iu3_rpo_MainActivity_encrypt(JNIEnv *env, jobject , jbyteArray key, jby
 
 
 extern "C" JNIEXPORT jbyteArray JNICALL
-Java_com_iu3_rpo_MainActivity_decrypt(JNIEnv *env, jobject, jbyteArray key, jbyteArray data) {
+Java_com_iu3_rpo_MainActivity_decrypt(JNIEnv *env, jclass , jbyteArray key, jbyteArray data) {
     jsize keyLength = env->GetArrayLength(key);
     jsize dataLength = env->GetArrayLength(data);
     if ((keyLength != 16) || (dataLength <= 0) || ((dataLength % 8) != 0)) {

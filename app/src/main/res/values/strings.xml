@@ -1,3 +1,11 @@
 <resources>
     <string name="app_name">RPO_Lab</string>
+    <string name="click_me">Click Me</string>
+    <string name="dummy_button">Dummy Button</string>
+    <string name="dummy_content">DUMMY\nCONTENT</string>
+    <!-- TODO: Remove or change this placeholder text -->
+    <string name="hello_blank_fragment">Hello blank fragment</string>
+    <string name="Enter_pin">Введите ПИН-код</string>
+    <string name="ok">ОК</string>
+    <string name="Reset">Сброс</string>
 </resources>

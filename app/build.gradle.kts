@@ -64,6 +64,7 @@ dependencies {
     androidTestImplementation(libs.androidx.junit)
     androidTestImplementation(libs.androidx.espresso.core)
     implementation(libs.androidx.ui.tooling.preview)
+    implementation("commons-codec:commons-codec:1.15")
 
 
     implementation(libs.androidx.activity.compose)
