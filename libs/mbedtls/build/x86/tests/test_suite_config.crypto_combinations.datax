@@ -1,0 +1,12 @@
+Config: entropy: NV seed only
+depends_on:0:1:2:3
+0
+
+Config: ECC: Weierstrass curves only
+depends_on:4:5
+0
+
+Config: ECC: Montgomery curves only
+depends_on:6:7
+0
+

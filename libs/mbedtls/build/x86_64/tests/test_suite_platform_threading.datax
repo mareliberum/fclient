@@ -1,0 +1,9 @@
+Mutex usage: init, free
+0:int:0
+
+Mutex usage: lock 1
+0:int:1
+
+Mutex usage: lock 2
+0:int:2
+

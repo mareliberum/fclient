@@ -1,0 +1,11 @@
+# ninja log v5
+27	1660	7950163600789806	CMakeFiles/spdlog.dir/src/cfg.cpp.o	71807864810bcc76
+9	1680	7950163600998349	CMakeFiles/spdlog.dir/src/file_sinks.cpp.o	fc3174bf19c4d896
+5	1901	7950163603219268	CMakeFiles/spdlog.dir/src/stdout_sinks.cpp.o	a8b0067b4510da40
+18	1929	7950163603501929	CMakeFiles/spdlog.dir/src/color_sinks.cpp.o	8aa21c43aeab08ea
+13	2000	7950163604199124	CMakeFiles/spdlog.dir/src/async.cpp.o	d108ef63476fa549
+34	3609	7950163620272279	CMakeFiles/spdlog.dir/src/bundled_fmtlib_format.cpp.o	4b90ce34e70d88e
+0	5117	7950163635301953	CMakeFiles/spdlog.dir/src/spdlog.cpp.o	bc0c2f43f7272081
+5118	5190	7950163636042230	libspdlog.a	75573f85be5b9457
+41	5369	7950163637811932	example/CMakeFiles/example.dir/example.cpp.o	9a12e91a21e65c79
+5370	5455	7950163638732718	example/example	c534d43222cb755
