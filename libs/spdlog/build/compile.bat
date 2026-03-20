@@ -1,6 +1,6 @@
 @echo off
 
-set ABI=x86
+set ABI=arm64-v8a
 
 set ANDROID_NDK=D:\programs\androidSdk\ndk\26.3.11579264
 set TOOL_CHAIN=%ANDROID_NDK%\build\cmake\android.toolchain.cmake

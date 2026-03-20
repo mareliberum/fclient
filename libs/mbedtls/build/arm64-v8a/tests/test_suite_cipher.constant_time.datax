@@ -1,0 +1,251 @@
+Constant-time PKCS7 padding, valid #1
+20:hex:"00112233445566778899AABBCCDDEE01":int:0:int:15
+
+Constant-time PKCS7 padding, valid #2
+20:hex:"00112233445566778899AA0505050505":int:0:int:11
+
+Constant-time PKCS7 padding, valid #3
+20:hex:"10101010101010101010101010101010":int:0:int:0
+
+Constant-time PKCS7 padding, invalid zero
+20:hex:"00112233445566778899AABBCCDDEE00":exp:0:int:0
+
+Constant-time PKCS7 padding, invalid > 16
+20:hex:"00112233445566778899AABBCCDDEE11":exp:0:int:0
+
+CF AES-128-CBC Decrypt with finish_padded, no padding
+depends_on:0:1:2
+11:exp:1:exp:2:hex:"ffffffffe00000000000000000000000":hex:"00000000000000000000000000000000":hex:"23f710842b9bb9c32f26648c786807ca":hex:"00000000000000000000000000000000":hex:"":hex:"":int:0:int:0
+
+CF AES-192-CBC Decrypt with finish_padded, no padding
+depends_on:0:1:3:2
+11:exp:3:exp:2:hex:"000000000000000000000000000000000000000000000000":hex:"00000000000000000000000000000000":hex:"707b1dbb0ffa40ef7d95def421233fae":hex:"fffffffff80000000000000000000000":hex:"":hex:"":int:0:int:0
+
+CF AES-256-CBC Decrypt with finish_padded, no padding
+depends_on:0:1:3:2
+11:exp:4:exp:2:hex:"0000000000000000000000000000000000000000000000000000000000000000":hex:"00000000000000000000000000000000":hex:"49af6b372135acef10132e548f217b17":hex:"ff000000000000000000000000000000":hex:"":hex:"":int:0:int:0
+
+CF AES-128-CBC Decrypt with finish_padded, PKCS7 (good pad 1)
+depends_on:0:1:4:2
+11:exp:1:exp:5:hex:"ffffffffe00000000000000000000000":hex:"00000000000000000000000000000000":hex:"6dbd04d1579f6a7bee0842b9ae491588":hex:"000000000000000000000000000000":hex:"":hex:"":int:0:int:0
+
+CF AES-192-CBC Decrypt with finish_padded, PKCS7 (good pad 1)
+depends_on:0:1:3:4:2
+11:exp:3:exp:5:hex:"000000000000000000000000000000000000000000000000":hex:"00000000000000000000000000000000":hex:"593ebdf9a785f414cbed5d8a9eee1e4d":hex:"fffffffff800000000000000000000":hex:"":hex:"":int:0:int:0
+
+CF AES-256-CBC Decrypt with finish_padded, PKCS7 (good pad 1)
+depends_on:0:1:3:4:2
+11:exp:4:exp:5:hex:"0000000000000000000000000000000000000000000000000000000000000000":hex:"00000000000000000000000000000000":hex:"f1b27ac78b93f6b0ab9787d8827176e6":hex:"ff0000000000000000000000000000":hex:"":hex:"":int:0:int:0
+
+CF AES-128-CBC Decrypt with finish_padded, PKCS7 (good pad 2)
+depends_on:0:1:4:2
+11:exp:1:exp:5:hex:"ffffffffe00000000000000000000000":hex:"00000000000000000000000000000000":hex:"175334ced3166a22437861f4bcced178":hex:"0000000000000000000000000000":hex:"":hex:"":int:0:int:0
+
+CF AES-192-CBC Decrypt with finish_padded, PKCS7 (good pad 2)
+depends_on:0:1:3:4:2
+11:exp:3:exp:5:hex:"000000000000000000000000000000000000000000000000":hex:"00000000000000000000000000000000":hex:"5d9ee7bc7066e438582c86c165604f2e":hex:"fffffffff8000000000000000000":hex:"":hex:"":int:0:int:0
+
+CF AES-256-CBC Decrypt with finish_padded, PKCS7 (good pad 2)
+depends_on:0:1:3:4:2
+11:exp:4:exp:5:hex:"0000000000000000000000000000000000000000000000000000000000000000":hex:"00000000000000000000000000000000":hex:"cc71abea78b8e82c3791b52d3dba55e2":hex:"ff00000000000000000000000000":hex:"":hex:"":int:0:int:0
+
+CF AES-128-CBC Decrypt with finish_padded, PKCS7 (good pad 15)
+depends_on:0:1:4:2
+11:exp:1:exp:5:hex:"ffffffffe00000000000000000000000":hex:"00000000000000000000000000000000":hex:"7d340c60b9067883962c69766cf9ec35":hex:"2a":hex:"":hex:"":int:0:int:0
+
+CF AES-192-CBC Decrypt with finish_padded, PKCS7 (good pad 15)
+depends_on:0:1:3:4:2
+11:exp:3:exp:5:hex:"000000000000000000000000000000000000000000000000":hex:"00000000000000000000000000000000":hex:"48fef8aaa78c4a148f241aaf14866772":hex:"2a":hex:"":hex:"":int:0:int:0
+
+CF AES-256-CBC Decrypt with finish_padded, PKCS7 (good pad 15)
+depends_on:0:1:3:4:2
+11:exp:4:exp:5:hex:"0000000000000000000000000000000000000000000000000000000000000000":hex:"00000000000000000000000000000000":hex:"6ad50ca266a3e32024818f11839afb2f":hex:"2a":hex:"":hex:"":int:0:int:0
+
+CF AES-128-CBC Decrypt with finish_padded, PKCS7 (good pad 16)
+depends_on:0:1:4:2
+11:exp:1:exp:5:hex:"ffffffffe00000000000000000000000":hex:"00000000000000000000000000000000":hex:"e9844992c4b55bcaf8199d5df842adad":hex:"":hex:"":hex:"":int:0:int:0
+
+CF AES-192-CBC Decrypt with finish_padded, PKCS7 (good pad 16)
+depends_on:0:1:3:4:2
+11:exp:3:exp:5:hex:"000000000000000000000000000000000000000000000000":hex:"00000000000000000000000000000000":hex:"02bb292527e726fd51eb29894d6f0aad":hex:"":hex:"":hex:"":int:0:int:0
+
+CF AES-256-CBC Decrypt with finish_padded, PKCS7 (good pad 16)
+depends_on:0:1:3:4:2
+11:exp:4:exp:5:hex:"0000000000000000000000000000000000000000000000000000000000000000":hex:"00000000000000000000000000000000":hex:"1f788fe6d86c317549697fbf0c07fa43":hex:"":hex:"":hex:"":int:0:int:0
+
+CF AES-128-CBC Decrypt with finish_padded, PKCS7 (bad pad 0)
+depends_on:0:1:4:2
+11:exp:1:exp:5:hex:"ffffffffe00000000000000000000000":hex:"00000000000000000000000000000000":hex:"23f710842b9bb9c32f26648c786807ca":hex:"":hex:"":hex:"":exp:0:int:0
+
+CF AES-192-CBC Decrypt with finish_padded, PKCS7 (bad pad 0)
+depends_on:0:1:3:4:2
+11:exp:3:exp:5:hex:"000000000000000000000000000000000000000000000000":hex:"00000000000000000000000000000000":hex:"707b1dbb0ffa40ef7d95def421233fae":hex:"":hex:"":hex:"":exp:0:int:0
+
+CF AES-256-CBC Decrypt with finish_padded, PKCS7 (bad pad 0)
+depends_on:0:1:3:4:2
+11:exp:4:exp:5:hex:"0000000000000000000000000000000000000000000000000000000000000000":hex:"00000000000000000000000000000000":hex:"49af6b372135acef10132e548f217b17":hex:"":hex:"":hex:"":exp:0:int:0
+
+CF AES-128-CBC Decrypt with finish_padded, PKCS7 (bad pad 0102)
+depends_on:0:1:4:2
+11:exp:1:exp:5:hex:"ffffffffe00000000000000000000000":hex:"00000000000000000000000000000000":hex:"e651289760d35177eade56eae724f8fd":hex:"":hex:"":hex:"":exp:0:int:0
+
+CF AES-192-CBC Decrypt with finish_padded, PKCS7 (bad pad 0102)
+depends_on:0:1:3:4:2
+11:exp:3:exp:5:hex:"000000000000000000000000000000000000000000000000":hex:"00000000000000000000000000000000":hex:"f5b599490354e71a3b3fb5f1419fb971":hex:"":hex:"":hex:"":exp:0:int:0
+
+CF AES-256-CBC Decrypt with finish_padded, PKCS7 (bad pad 0102)
+depends_on:0:1:3:4:2
+11:exp:4:exp:5:hex:"0000000000000000000000000000000000000000000000000000000000000000":hex:"00000000000000000000000000000000":hex:"6852d318a0884a289a725c558e761e25":hex:"":hex:"":hex:"":exp:0:int:0
+
+CF AES-128-CBC Decrypt with finish_padded, PKCS7 (long, bad pad 17)
+depends_on:0:1:4:2
+11:exp:1:exp:5:hex:"ffffffffe00000000000000000000000":hex:"00000000000000000000000000000000":hex:"9c336551cc31074ffcefc161bac686b7afa572c3b53bd14a1b98d201229ddd03":hex:"":hex:"":hex:"":exp:0:int:0
+
+CF AES-192-CBC Decrypt with finish_padded, PKCS7 (long, bad pad 17)
+depends_on:0:1:3:4:2
+11:exp:3:exp:5:hex:"000000000000000000000000000000000000000000000000":hex:"00000000000000000000000000000000":hex:"33a31ec7605c85893872a467777f3ddb5c4271870e51a0c618f20a0efccc2bfc":hex:"":hex:"":hex:"":exp:0:int:0
+
+CF AES-256-CBC Decrypt with finish_padded, PKCS7 (long, bad pad 17)
+depends_on:0:1:3:4:2
+11:exp:4:exp:5:hex:"0000000000000000000000000000000000000000000000000000000000000000":hex:"00000000000000000000000000000000":hex:"3e536c7917a695485ef046bda7c6a3e64f439d87aa0deb338029253bea0ba54f":hex:"":hex:"":hex:"":exp:0:int:0
+
+CF AES-128-CBC Decrypt with finish_padded, PKCS7 (short, bad pad 17)
+depends_on:0:1:4:2
+11:exp:1:exp:5:hex:"ffffffffe00000000000000000000000":hex:"00000000000000000000000000000000":hex:"9c336551cc31074ffcefc161bac686b7":hex:"":hex:"":hex:"":exp:0:int:0
+
+CF AES-192-CBC Decrypt with finish_padded, PKCS7 (short, bad pad 17)
+depends_on:0:1:3:4:2
+11:exp:3:exp:5:hex:"000000000000000000000000000000000000000000000000":hex:"00000000000000000000000000000000":hex:"33a31ec7605c85893872a467777f3ddb":hex:"":hex:"":hex:"":exp:0:int:0
+
+CF AES-256-CBC Decrypt with finish_padded, PKCS7 (short, bad pad 17)
+depends_on:0:1:3:4:2
+11:exp:4:exp:5:hex:"0000000000000000000000000000000000000000000000000000000000000000":hex:"00000000000000000000000000000000":hex:"3e536c7917a695485ef046bda7c6a3e6":hex:"":hex:"":hex:"":exp:0:int:0
+
+CF AES-128-CBC Decrypt test vector, no padding
+depends_on:0:1:2
+9:exp:1:exp:2:hex:"ffffffffe00000000000000000000000":hex:"00000000000000000000000000000000":hex:"23f710842b9bb9c32f26648c786807ca":hex:"00000000000000000000000000000000":hex:"":hex:"":int:0:int:0
+
+CF AES-192-CBC Decrypt test vector, no padding
+depends_on:0:1:3:2
+9:exp:3:exp:2:hex:"000000000000000000000000000000000000000000000000":hex:"00000000000000000000000000000000":hex:"707b1dbb0ffa40ef7d95def421233fae":hex:"fffffffff80000000000000000000000":hex:"":hex:"":int:0:int:0
+
+CF AES-256-CBC Decrypt test vector, no padding
+depends_on:0:1:3:2
+9:exp:4:exp:2:hex:"0000000000000000000000000000000000000000000000000000000000000000":hex:"00000000000000000000000000000000":hex:"49af6b372135acef10132e548f217b17":hex:"ff000000000000000000000000000000":hex:"":hex:"":int:0:int:0
+
+CF AES-128-CBC Decrypt test vector, PKCS7 (good pad 1)
+depends_on:0:1:4:2
+9:exp:1:exp:5:hex:"ffffffffe00000000000000000000000":hex:"00000000000000000000000000000000":hex:"6dbd04d1579f6a7bee0842b9ae491588":hex:"000000000000000000000000000000":hex:"":hex:"":int:0:int:0
+
+CF AES-192-CBC Decrypt test vector, PKCS7 (good pad 1)
+depends_on:0:1:3:4:2
+9:exp:3:exp:5:hex:"000000000000000000000000000000000000000000000000":hex:"00000000000000000000000000000000":hex:"593ebdf9a785f414cbed5d8a9eee1e4d":hex:"fffffffff800000000000000000000":hex:"":hex:"":int:0:int:0
+
+CF AES-256-CBC Decrypt test vector, PKCS7 (good pad 1)
+depends_on:0:1:3:4:2
+9:exp:4:exp:5:hex:"0000000000000000000000000000000000000000000000000000000000000000":hex:"00000000000000000000000000000000":hex:"f1b27ac78b93f6b0ab9787d8827176e6":hex:"ff0000000000000000000000000000":hex:"":hex:"":int:0:int:0
+
+CF AES-128-CBC Decrypt test vector, PKCS7 (good pad 2)
+depends_on:0:1:4:2
+9:exp:1:exp:5:hex:"ffffffffe00000000000000000000000":hex:"00000000000000000000000000000000":hex:"175334ced3166a22437861f4bcced178":hex:"0000000000000000000000000000":hex:"":hex:"":int:0:int:0
+
+CF AES-192-CBC Decrypt test vector, PKCS7 (good pad 2)
+depends_on:0:1:3:4:2
+9:exp:3:exp:5:hex:"000000000000000000000000000000000000000000000000":hex:"00000000000000000000000000000000":hex:"5d9ee7bc7066e438582c86c165604f2e":hex:"fffffffff8000000000000000000":hex:"":hex:"":int:0:int:0
+
+CF AES-256-CBC Decrypt test vector, PKCS7 (good pad 2)
+depends_on:0:1:3:4:2
+9:exp:4:exp:5:hex:"0000000000000000000000000000000000000000000000000000000000000000":hex:"00000000000000000000000000000000":hex:"cc71abea78b8e82c3791b52d3dba55e2":hex:"ff00000000000000000000000000":hex:"":hex:"":int:0:int:0
+
+CF AES-128-CBC Decrypt test vector, PKCS7 (good pad 15)
+depends_on:0:1:4:2
+9:exp:1:exp:5:hex:"ffffffffe00000000000000000000000":hex:"00000000000000000000000000000000":hex:"7d340c60b9067883962c69766cf9ec35":hex:"2a":hex:"":hex:"":int:0:int:0
+
+CF AES-192-CBC Decrypt test vector, PKCS7 (good pad 15)
+depends_on:0:1:3:4:2
+9:exp:3:exp:5:hex:"000000000000000000000000000000000000000000000000":hex:"00000000000000000000000000000000":hex:"48fef8aaa78c4a148f241aaf14866772":hex:"2a":hex:"":hex:"":int:0:int:0
+
+CF AES-256-CBC Decrypt test vector, PKCS7 (good pad 15)
+depends_on:0:1:3:4:2
+9:exp:4:exp:5:hex:"0000000000000000000000000000000000000000000000000000000000000000":hex:"00000000000000000000000000000000":hex:"6ad50ca266a3e32024818f11839afb2f":hex:"2a":hex:"":hex:"":int:0:int:0
+
+CF AES-128-CBC Decrypt test vector, PKCS7 (good pad 16)
+depends_on:0:1:4:2
+9:exp:1:exp:5:hex:"ffffffffe00000000000000000000000":hex:"00000000000000000000000000000000":hex:"e9844992c4b55bcaf8199d5df842adad":hex:"":hex:"":hex:"":int:0:int:0
+
+CF AES-192-CBC Decrypt test vector, PKCS7 (good pad 16)
+depends_on:0:1:3:4:2
+9:exp:3:exp:5:hex:"000000000000000000000000000000000000000000000000":hex:"00000000000000000000000000000000":hex:"02bb292527e726fd51eb29894d6f0aad":hex:"":hex:"":hex:"":int:0:int:0
+
+CF AES-256-CBC Decrypt test vector, PKCS7 (good pad 16)
+depends_on:0:1:3:4:2
+9:exp:4:exp:5:hex:"0000000000000000000000000000000000000000000000000000000000000000":hex:"00000000000000000000000000000000":hex:"1f788fe6d86c317549697fbf0c07fa43":hex:"":hex:"":hex:"":int:0:int:0
+
+CF AES-128-CBC Decrypt test vector, PKCS7 (bad pad 0)
+depends_on:0:1:4:2
+9:exp:1:exp:5:hex:"ffffffffe00000000000000000000000":hex:"00000000000000000000000000000000":hex:"23f710842b9bb9c32f26648c786807ca":hex:"":hex:"":hex:"":exp:0:int:0
+
+CF AES-192-CBC Decrypt test vector, PKCS7 (bad pad 0)
+depends_on:0:1:3:4:2
+9:exp:3:exp:5:hex:"000000000000000000000000000000000000000000000000":hex:"00000000000000000000000000000000":hex:"707b1dbb0ffa40ef7d95def421233fae":hex:"":hex:"":hex:"":exp:0:int:0
+
+CF AES-256-CBC Decrypt test vector, PKCS7 (bad pad 0)
+depends_on:0:1:3:4:2
+9:exp:4:exp:5:hex:"0000000000000000000000000000000000000000000000000000000000000000":hex:"00000000000000000000000000000000":hex:"49af6b372135acef10132e548f217b17":hex:"":hex:"":hex:"":exp:0:int:0
+
+CF AES-128-CBC Decrypt test vector, PKCS7 (bad pad 0102)
+depends_on:0:1:4:2
+9:exp:1:exp:5:hex:"ffffffffe00000000000000000000000":hex:"00000000000000000000000000000000":hex:"e651289760d35177eade56eae724f8fd":hex:"":hex:"":hex:"":exp:0:int:0
+
+CF AES-192-CBC Decrypt test vector, PKCS7 (bad pad 0102)
+depends_on:0:1:3:4:2
+9:exp:3:exp:5:hex:"000000000000000000000000000000000000000000000000":hex:"00000000000000000000000000000000":hex:"f5b599490354e71a3b3fb5f1419fb971":hex:"":hex:"":hex:"":exp:0:int:0
+
+CF AES-256-CBC Decrypt test vector, PKCS7 (bad pad 0102)
+depends_on:0:1:3:4:2
+9:exp:4:exp:5:hex:"0000000000000000000000000000000000000000000000000000000000000000":hex:"00000000000000000000000000000000":hex:"6852d318a0884a289a725c558e761e25":hex:"":hex:"":hex:"":exp:0:int:0
+
+CF AES-128-CBC Decrypt test vector, PKCS7 (long, bad pad 17)
+depends_on:0:1:4:2
+9:exp:1:exp:5:hex:"ffffffffe00000000000000000000000":hex:"00000000000000000000000000000000":hex:"9c336551cc31074ffcefc161bac686b7afa572c3b53bd14a1b98d201229ddd03":hex:"":hex:"":hex:"":exp:0:int:0
+
+CF AES-192-CBC Decrypt test vector, PKCS7 (long, bad pad 17)
+depends_on:0:1:3:4:2
+9:exp:3:exp:5:hex:"000000000000000000000000000000000000000000000000":hex:"00000000000000000000000000000000":hex:"33a31ec7605c85893872a467777f3ddb5c4271870e51a0c618f20a0efccc2bfc":hex:"":hex:"":hex:"":exp:0:int:0
+
+CF AES-256-CBC Decrypt test vector, PKCS7 (long, bad pad 17)
+depends_on:0:1:3:4:2
+9:exp:4:exp:5:hex:"0000000000000000000000000000000000000000000000000000000000000000":hex:"00000000000000000000000000000000":hex:"3e536c7917a695485ef046bda7c6a3e64f439d87aa0deb338029253bea0ba54f":hex:"":hex:"":hex:"":exp:0:int:0
+
+CF AES-128-CBC Decrypt test vector, PKCS7 (short, bad pad 17)
+depends_on:0:1:4:2
+9:exp:1:exp:5:hex:"ffffffffe00000000000000000000000":hex:"00000000000000000000000000000000":hex:"9c336551cc31074ffcefc161bac686b7":hex:"":hex:"":hex:"":exp:0:int:0
+
+CF AES-192-CBC Decrypt test vector, PKCS7 (short, bad pad 17)
+depends_on:0:1:3:4:2
+9:exp:3:exp:5:hex:"000000000000000000000000000000000000000000000000":hex:"00000000000000000000000000000000":hex:"33a31ec7605c85893872a467777f3ddb":hex:"":hex:"":hex:"":exp:0:int:0
+
+CF AES-256-CBC Decrypt test vector, PKCS7 (short, bad pad 17)
+depends_on:0:1:3:4:2
+9:exp:4:exp:5:hex:"0000000000000000000000000000000000000000000000000000000000000000":hex:"00000000000000000000000000000000":hex:"3e536c7917a695485ef046bda7c6a3e6":hex:"":hex:"":hex:"":exp:0:int:0
+
+CF AES-128-CBC crypt Encrypt NIST KAT #4
+depends_on:0:1:2
+15:exp:1:exp:2:exp:6:hex:"00000000000000000000000000000000":hex:"00000000000000000000000000000000":hex:"f34481ec3cc627bacd5dc3fb08f273e6":hex:"0336763e966d92595a567cc9ce537f5e":int:0:int:0
+
+CF AES-128-CBC crypt Decrypt NIST KAT #4
+depends_on:0:1:2
+15:exp:1:exp:2:exp:7:hex:"00000000000000000000000000000000":hex:"00000000000000000000000000000000":hex:"0336763e966d92595a567cc9ce537f5e":hex:"f34481ec3cc627bacd5dc3fb08f273e6":int:0:int:0
+
+CF AES-128-CBC crypt Decrypt PKCS7 invalid padding
+depends_on:0:1:4:2
+15:exp:1:exp:5:exp:7:hex:"00000000000000000000000000000000":hex:"00000000000000000000000000000000":hex:"0336763e966d92595a567cc9ce537f5e":hex:"":exp:0:int:0
+
+CF AES-128-CBC crypt Encrypt NIST KAT #4 PSA
+depends_on:5:6:7:8:2
+15:exp:1:exp:2:exp:6:hex:"00000000000000000000000000000000":hex:"00000000000000000000000000000000":hex:"f34481ec3cc627bacd5dc3fb08f273e6":hex:"0336763e966d92595a567cc9ce537f5e":int:0:int:1
+
+CF AES-128-CBC crypt Decrypt NIST KAT #4 PSA
+depends_on:5:6:7:8:2
+15:exp:1:exp:2:exp:7:hex:"00000000000000000000000000000000":hex:"00000000000000000000000000000000":hex:"0336763e966d92595a567cc9ce537f5e":hex:"f34481ec3cc627bacd5dc3fb08f273e6":int:0:int:1
+
