@@ -1,55 +1,105 @@
-<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:fitsSystemWindows="true"
+    android:background="@color/bg_screen"
     tools:context=".PinpadFragment">
 
+    <!-- Blue header showing transaction amount -->
     <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"
+        android:id="@+id/header"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:background="@color/brand_primary"
+        android:gravity="center_horizontal"
         android:orientation="vertical"
-        android:paddingTop="?attr/actionBarSize"
-        android:gravity="center_horizontal">
+        android:paddingStart="24dp"
+        android:paddingTop="20dp"
+        android:paddingEnd="24dp"
+        android:paddingBottom="28dp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/amount_label"
+            android:textColor="#B3FFFFFF"
+            android:textSize="11sp"
+            android:letterSpacing="0.1" />
 
         <TextView
             android:id="@+id/txtAmount"
-            android:textSize="20sp"
-            android:textAlignment="center"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content" />
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:textColor="@color/white"
+            android:textSize="34sp"
+            android:textStyle="bold"
+            tools:text="1 234.56" />
 
-        <TextView
-            android:text="@string/Enter_pin"
-            android:textSize="20sp"
-            android:textAlignment="center"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content" />
+    </LinearLayout>
 
+    <!-- Main body: warning, PIN prompt, keypad -->
+    <LinearLayout
+        android:id="@+id/body"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:gravity="center"
+        android:orientation="vertical"
+        android:paddingStart="16dp"
+        android:paddingTop="8dp"
+        android:paddingEnd="16dp"
+        android:paddingBottom="16dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/header">
+
+        <!-- Remaining attempts warning (hidden when not relevant) -->
         <TextView
             android:id="@+id/txtPtc"
-            android:textSize="16sp"
-            android:textAlignment="center"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content" />
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="4dp"
+            android:textColor="@color/color_warning"
+            android:textSize="13sp"
+            android:textStyle="bold"
+            android:visibility="gone"
+            tools:text="Осталось две попытки"
+            tools:visibility="visible" />
 
         <TextView
-            android:id="@+id/txtPin"
-            android:text=""
-            android:textSize="28sp"
-            android:textAlignment="center"
-            android:layout_width="match_parent"
+            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="8dp" />
+            android:text="@string/Enter_pin"
+            android:textColor="@color/text_secondary"
+            android:textSize="16sp" />
 
+        <!-- PIN dots indicator -->
+        <TextView
+            android:id="@+id/txtPin"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:layout_marginBottom="24dp"
+            android:letterSpacing="0.3"
+            android:text="○○○○"
+            android:textColor="@color/brand_primary"
+            android:textSize="36sp" />
+
+        <!-- Digit keypad -->
         <GridLayout
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_gravity="center"
-            android:orientation="horizontal"
-            android:layout_marginTop="32dp"
-            android:columnCount="3">
+            android:columnCount="3"
+            android:orientation="horizontal">
+
             <Button android:id="@+id/btnKey1" style="@style/PadButton" />
             <Button android:id="@+id/btnKey2" style="@style/PadButton" />
             <Button android:id="@+id/btnKey3" style="@style/PadButton" />
@@ -59,9 +109,18 @@
             <Button android:id="@+id/btnKey7" style="@style/PadButton" />
             <Button android:id="@+id/btnKey8" style="@style/PadButton" />
             <Button android:id="@+id/btnKey9" style="@style/PadButton" />
-            <Button android:id="@+id/btnReset" android:text="@string/Reset" style="@style/PadButton" />
+            <Button
+                android:id="@+id/btnReset"
+                android:text="@string/Reset"
+                style="@style/PadButtonReset" />
             <Button android:id="@+id/btnKey0" style="@style/PadButton" />
-            <Button android:id="@+id/btnOK" android:text="@string/ok" style="@style/PadButton" />
+            <Button
+                android:id="@+id/btnOK"
+                android:text="@string/ok"
+                style="@style/PadButtonOK" />
+
         </GridLayout>
+
     </LinearLayout>
+
 </androidx.constraintlayout.widget.ConstraintLayout>

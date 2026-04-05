@@ -20,18 +20,19 @@ class PinpadFragment : Fragment(R.layout.fragment_pinpad) {
         initAmountAndAttempts(view)
         initKeys(view)
         shuffleKeys(view)
-
         initClickListeners(view)
+        updatePinIndicator()
+    }
+
+    private fun updatePinIndicator() {
+        textViewPin.text = "●".repeat(pin.length) + "○".repeat(MAX_PIN_LENGTH - pin.length)
     }
 
     private val keyClickListener = View.OnClickListener { v ->
-
         val key = (v as Button).text.toString()
-
-        val sz = pin.length
-        if (sz < 4) {
+        if (pin.length < MAX_PIN_LENGTH) {
             pin += key
-            textViewPin.text = "*".repeat(sz + 1)
+            updatePinIndicator()
         }
     }
 
@@ -53,7 +54,6 @@ class PinpadFragment : Fragment(R.layout.fragment_pinpad) {
 
         for (i in 0 until MAX_KEYS) {
             val idx = (rnd[i].toInt() and 0xFF) % 10
-
             val txt = keys[idx].text
             keys[idx].text = keys[i].text
             keys[i].text = txt
@@ -86,14 +86,14 @@ class PinpadFragment : Fragment(R.layout.fragment_pinpad) {
                 "pin_result",
                 bundleOf("pin" to pin)
             )
-
             parentFragmentManager.popBackStack()
         }
 
         view.findViewById<Button>(R.id.btnReset).setOnClickListener {
             pin = ""
-            textViewPin.text = ""
+            updatePinIndicator()
         }
+
         val keys = listOf(
             R.id.btnKey0,
             R.id.btnKey1,
@@ -116,20 +116,24 @@ class PinpadFragment : Fragment(R.layout.fragment_pinpad) {
         val amt = arguments?.getString("amount") ?: "0"
         val f = amt.toLongOrNull() ?: 0L
         val df = DecimalFormat("#,###,###,##0.00")
-        val s = df.format(f)
-        ta.text = "Сумма: $s"
+        ta.text = df.format(f)
 
         val tp = view.findViewById<TextView>(R.id.txtPtc)
         val pts = arguments?.getInt("ptc") ?: 0
-        tp.text = when (pts) {
-            2 -> "Осталось две попытки"
-            1 -> "Осталась одна попытка"
-            else -> ""
+        if (pts in 1..2) {
+            tp.visibility = View.VISIBLE
+            tp.text = when (pts) {
+                2 -> "Осталось две попытки"
+                1 -> "Осталась одна попытка"
+                else -> ""
+            }
+        } else {
+            tp.visibility = View.GONE
         }
     }
 
-
     private companion object {
         private const val MAX_KEYS = 10
+        private const val MAX_PIN_LENGTH = 4
     }
 }

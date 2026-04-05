@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- Legacy colors kept for compatibility -->
     <color name="purple_200">#FFBB86FC</color>
     <color name="purple_500">#FF6200EE</color>
     <color name="purple_700">#FF3700B3</color>
@@ -12,4 +13,20 @@
     <color name="light_blue_A200">#FF40C4FF</color>
     <color name="light_blue_A400">#FF00B0FF</color>
     <color name="black_overlay">#66000000</color>
+
+    <!-- Brand -->
+    <color name="brand_primary">#1565C0</color>
+    <color name="brand_primary_dark">#003c8f</color>
+    <color name="brand_accent">#42A5F5</color>
+
+    <!-- Semantic -->
+    <color name="color_success">#2E7D32</color>
+    <color name="color_warning">#E65100</color>
+    <color name="color_error">#C62828</color>
+
+    <!-- Surfaces -->
+    <color name="bg_screen">#F0F4F8</color>
+
+    <!-- Text -->
+    <color name="text_secondary">#546E7A</color>
 </resources>
