@@ -1,0 +1,8 @@
+*.db
+*.db-shm
+*.db-wal
+.env
+nginx/ssl/
+docs/swagger.json
+docs/swagger.yaml
+.env.example
